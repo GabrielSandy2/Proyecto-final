@@ -1,0 +1,407 @@
+/* ==========================================================================
+   1. CONFIGURACIÓN GENERAL Y TIPOGRAFÍA
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipografía segura y legible */
+}
+
+body {
+    background-color: #f4f6f9; /* Fondo claro para contraste */
+    color: #333;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+/* Encabezado Principal */
+header {
+    background: #2c3e50;
+    color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+/* Sección de Contexto */
+#contexto {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border-left: 5px solid #1abc9c;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Estilo Base para las Tarjetas (Cards) */
+.card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eef2f5;
+}
+
+/* ==========================================================================
+   2. ESTRUCTURA DEL DASHBOARD (CSS GRID & FLEXBOX)
+   ========================================================================== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- FILA SUPERIOR: Métricas Rápidas --- */
+.tarjetas-estado-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.tarjetas-estado-container .card {
+    flex: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    transition: transform 0.3s ease;
+}
+
+/* Estilo de los Círculos Oscuros (Lados) */
+.card-circular {
+    background-color: #2c3e50 !important;
+    color: white !important;
+}
+
+.card-circular .metrica-valor {
+    background: #34495e;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 15px 0;
+    border: 2px solid #1abc9c;
+}
+
+/* Estilo de la Tarjeta Central Destacada (Anillo/Barra) */
+.card-destacada {
+    border: 2px solid #1abc9c !important;
+    background: #fff;
+}
+
+.card-destacada .metrica-valor {
+    font-size: 2.3rem;
+    font-weight: bold;
+    color: #1abc9c;
+    margin: 10px 0;
+}
+
+/* --- FILA INFERIOR: Panel Operativo (Parámetros a la izq. y Reporte a la der.) --- */
+.panel-operativo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Mitad y mitad exactamente */
+    gap: 25px;
+    align-items: stretch;           /* ¡CLAVE! Obliga a que ambas cajas tengan exactamente la misma altura */
+}
+
+/* Ajustes estructurales de flexbox en las tarjetas inferiores */
+.formulario-card, 
+.desglose-card {
+    display: flex;
+    flex-direction: column;         /* Ordena el título, textos y contenedores hacia abajo */
+    height: 100%;
+}
+
+/* --- CONTENEDOR INTERNO DEL REPORTE (Con el Scroll Estilizado) --- */
+.desglose-container {
+    flex-grow: 1;                   /* Hace que la caja ocupe el espacio vertical sobrante de la tarjeta */
+    height: 340px;                  /* Fijamos la altura ideal para alinearse con los inputs deslizantes */
+    overflow-y: auto;               /* Activa la barra vertical si los días superan el alto */
+    padding-right: 10px;            /* Espacio para la barra de desplazamiento */
+}
+
+/* Personalización de la barra de desplazamiento para navegadores Chrome, Edge y Safari (Webkit) */
+.desglose-container::-webkit-scrollbar {
+    width: 8px;                     /* Grosor sutil y elegante de la barra vertical */
+}
+
+/* Fondo de la pista por donde se mueve la barra (Track) */
+.desglose-container::-webkit-scrollbar-track {
+    background: #f1f5f9;            /* Gris muy claro que combina con el fondo del dashboard */
+    border-radius: 10px;
+}
+
+/* El control deslizante de la barra de scroll (Thumb - la cápsula gris de tu imagen) */
+.desglose-container::-webkit-scrollbar-thumb {
+    background: #cbd5e1;            /* Gris medio idéntico al de tu imagen de referencia */
+    border-radius: 10px;            /* Extremos redondeados en cápsula perfecta */
+    border: 1px solid #f1f5f9;      /* Espaciado fino para que se vea estilizada */
+}
+
+/* Efecto cuando el usuario pasa el mouse sobre la barra de scroll */
+.desglose-container::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;            /* Se oscurece un poco para dar feedback visual */
+}
+
+/* Compatibilidad estándar de la barra para el navegador Firefox */
+.desglose-container {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+.instruccion-js {
+    color: #7f8c8d;
+    font-style: italic;
+}
+
+/* Estilos para el contenedor de las mini-tarjetas diarias que generará JS */
+.grid-dias-dinamico {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.mini-card-dia {
+    background: #f8f9fa;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.mini-card-dia.critico {
+    background: #fdf2f2;
+    border-color: #f8b4b4;
+    color: #9b1c1c;
+}
+
+/* --- FORMULARIO INTERACTIVO --- */
+.formulario-card h2, .casos-card h2, .conclusiones-card h2 {
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+    color: #2c3e50;
+    border-bottom: 2px solid #eef2f5;
+    padding-bottom: 8px;
+}
+
+.grupo-input {
+    margin-bottom: 20px;
+}
+
+.grupo-input label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   3. ESTILIZACIÓN DE LOS NUEVOS DESLIZADORES INTERACTIVOS (INPUT RANGE)
+   ========================================================================== */
+.control-deslizante {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 8px;
+}
+
+/* La barra de rango o pista (Track) */
+.control-deslizante input[type="range"] {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;               /* Grosor sutil de la barra */
+    background: #e5e7eb;       /* Gris claro idéntico al fondo de tu imagen */
+    border-radius: 9999px;     /* Extremos completamente redondeados en cápsula */
+    outline: none;
+    border: 1px solid #d1d5db; /* Delgada línea de definición */
+}
+
+/* Burbuja Azul Deslizante (Para navegadores Chrome, Edge, Safari) */
+.control-deslizante input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;               /* Círculo perfecto */
+    height: 20px;
+    border-radius: 50%;
+    background: #007ae6;       /* El azul vibrante seleccionado */
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    transition: transform 0.1s ease, background-color 0.2s;
+}
+
+.control-deslizante input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);    /* Feedback interactivo al pasar el mouse */
+    background: #005cb3;
+}
+
+/* Burbuja Azul Deslizante (Para el navegador Firefox) */
+.control-deslizante input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border: none;
+    border-radius: 50%;
+    background: #007ae6;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    transition: transform 0.1s ease, background-color 0.2s;
+}
+
+.control-deslizante input[type="range"]::-moz-range-thumb:hover {
+    transform: scale(1.15);
+    background: #005cb3;
+}
+
+/* El indicador numérico cambiante a la derecha de la barra */
+.valor-deslizador {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #2c3e50;
+    min-width: 65px;
+    text-align: right;
+}
+
+/* Botones operativos */
+.botones-container {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+button {
+    flex: 1;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+}
+
+#btn-limpiar, #btn-cargar-prueba {
+    background-color: #e2e8f0;
+    color: #4a5568;
+}
+
+#btn-limpiar:hover, #btn-cargar-prueba:hover {
+    background-color: #cbd5e1;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* --- TABLA DE CASOS DE ESTUDIO --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #eef2f5;
+}
+
+th {
+    background-color: #f8f9fa;
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+.resultado-esperado-nota {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    background-color: #e8f8f5;
+    padding: 10px;
+    border-radius: 6px;
+    color: #117a65;
+}
+
+/* ==========================================================================
+   4. DISEÑO RESPONSIVO (MEDIA QUERIES)
+   ========================================================================== */
+
+/* Tablets y pantallas medianas */
+@media (max-width: 900px) {
+    .panel-operativo-grid {
+        grid-template-columns: 1fr; /* El formulario y el reporte se apilan en pantallas chicas */
+    }
+}
+
+/* Celulares y pantallas chicas */
+@media (max-width: 650px) {
+    body {
+        padding: 10px;
+    }
+    
+    .tarjetas-estado-container {
+        flex-direction: column; /* Las 3 tarjetas del Dashboard de arriba se apilan verticalmente */
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .botones-container {
+        flex-direction: column; /* Los botones se ponen uno abajo del otro */
+    }
+}
+
+/* ==========================================================================
+   5. SECCIÓN CRÉDITOS (FOOTER)
+   ========================================================================== */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    border-top: 1px solid #eef2f5;
+}
+
+/* --- SECCIÓN DEL GRÁFICO ESTILO ACCIONES --- */
+.grafico-card h2 {
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+    color: #2c3e50;
+    border-bottom: 2px solid #eef2f5;
+    padding-bottom: 8px;
+}
+
+.leyenda-grafico {
+    display: flex;
+    gap: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.indicador-sube {
+    color: #2ecc71; /* Verde financiero */
+}
+
+.indicador-baja {
+    color: #e74c3c; /* Rojo financiero */
+}

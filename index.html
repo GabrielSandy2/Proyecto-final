@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Carburantes - Dashboard</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>Simulador de Abastecimiento de Carburantes</h1>
+        <p>Análisis interactivo del impacto del consumo diario en estaciones de servicio en contextos de crisis.</p>
+    </header>
+
+    <section id="contexto">
+        <h2>Contexto del Desafío</h2>
+        <p>Ante las dificultades actuales de suministro y transporte, las estaciones de servicio manejan reservas limitadas de combustible. Este simulador educativo permite proyectar de forma matemática cuántos días resistirá el stock disponible según las variables de demanda y reabastecimiento diario.</p>
+    </section>
+
+    <main class="dashboard-grid">
+
+        <section class="tarjetas-estado-container">
+            <div class="card card-circular" id="card-dias">
+                <h3>Días de Autonomía</h3>
+                <div class="metrica-valor" id="txt-dias-totales">--</div>
+                <p>Antes del agotamiento</p>
+            </div>
+            
+            <div class="card card-destacada" id="card-reserva">
+                <h3>Reserva Final</h3>
+                <div class="metrica-valor" id="txt-reserva-final">--</div>
+                <p>Litros restantes en stock</p>
+            </div>
+            
+            <div class="card card-circular" id="card-alerta">
+                <h3>Día de Alerta</h3>
+                <div class="metrica-valor" id="txt-dia-critico">--</div>
+                <p>Ingreso a nivel crítico</p>
+            </div>
+        </section>
+
+        <article class="card casos-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 2px solid #eef2f5; padding-bottom: 8px;">
+                <h2>Casos de Estudio para Probar</h2>
+                <button type="button" id="btn-cargar-prueba" style="max-width: 220px; padding: 8px 15px; margin: 0;">Cargar Caso Oficial de Prueba</button>
+            </div>
+            <p>Datos oficiales de prueba para comprobar el funcionamiento correcto del modelo matemático:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dato de Entrada</th>
+                        <th>Valor Recomendado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Reserva Inicial</td><td>10,000 litros</td></tr>
+                    <tr><td>Consumo Diario</td><td>1,200 litros</td></tr>
+                    <tr><td>Reabastecimiento Diario</td><td>300 litros</td></tr>
+                    <tr><td>Nivel Crítico</td><td>2,000 litros</td></tr>
+                </tbody>
+            </table>
+            <div class="resultado-esperado-nota">
+                <strong>Resultado esperado:</strong> El sistema debe alertar en qué día se llega al nivel crítico y cuándo colapsa el stock.
+            </div>
+        </article>
+
+        <div class="panel-operativo-grid">
+            
+            <article class="card formulario-card">
+                <h2>Ingreso de Parámetros</h2>
+                <form id="form-simulador">
+                    <div class="grupo-input">
+                        <label for="reserva-inicial">Cantidad Inicial (Litros):</label>
+                        <div class="control-deslizante">
+                            <input type="range" id="reserva-inicial" min="0" max="50000" step="500" value="10000">
+                            <span class="valor-deslizador" id="val-reserva">10000</span>
+                        </div>
+                    </div>
+                    <div class="grupo-input">
+                        <label for="consumo-diario">Consumo Diario Estimado (Litros):</label>
+                        <div class="control-deslizante">
+                            <input type="range" id="consumo-diario" min="0" max="5000" step="50" value="1200">
+                            <span class="valor-deslizador" id="val-consumo">1200</span>
+                        </div>
+                    </div>
+                    <div class="grupo-input">
+                        <label for="reabastecimiento">Reabastecimiento Diario (Litros):</label>
+                        <div class="control-deslizante">
+                            <input type="range" id="reabastecimiento" min="0" max="5000" step="50" value="300">
+                            <span class="valor-deslizador" id="val-reabastecimiento">300</span>
+                        </div>
+                    </div>
+                    <div class="grupo-input">
+                        <label for="nivel-critico">Nivel Crítico de Reserva (Litros):</label>
+                        <div class="control-deslizante">
+                            <input type="range" id="nivel-critico" min="0" max="10000" step="100" value="2000">
+                            <span class="valor-deslizador" id="val-critico">2000</span>
+                        </div>
+                    </div>
+                    <div class="botones-container">
+                        <button type="button" id="btn-limpiar">Restablecer Valores</button>
+                    </div>
+                </form>
+            </article>
+
+            <article class="card desglose-card">
+                <h2>Reporte y Simulación Día a Día</h2>
+                <p class="instruccion-js" style="margin-bottom: 15px;">Ingresa los datos en el formulario para generar el desglose interactivo.</p>
+                <div id="tabla-resultados-dinamica" class="desglose-container">
+                    </div>
+            </article>
+
+        </div>
+
+        <article class="card grafico-card" style="margin-top: 25px;">
+            <h2>Tendencia del Stock (Estilo Indicador de Acciones)</h2>
+            <div class="leyenda-grafico">
+                <span class="indicador-sube">▲ Variación Positiva (Superávit)</span>
+                <span class="indicador-baja">▼ Variación Negativa (Déficit)</span>
+            </div>
+            <div style="width: 100%; overflow-x: auto; margin-top: 15px;">
+                <canvas id="canvas-grafico" height="220" style="display: block; width: 100%; min-width: 600px;"></canvas>
+            </div>
+        </article>
+        
+    </main>
+
+    <footer>
+        <p>Desarrollado por: <strong>[Tu Nombre Completo]</strong></p>
+        <p>Materia: Programación Web I | Universidad 2026</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
